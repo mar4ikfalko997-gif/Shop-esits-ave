@@ -96,6 +96,7 @@ const TG = '';
 let tgSent = '';
 // Або встав свою пошту: замовлення приходитимуть листом (через formsubmit.co)
 const MAIL = 'markfalko55@gmail.com';
+const MAIL_AVA = 'silinolek@gmail.com'; // сюди приходять аватарки
 let mailSent = '';
 const online = Boolean(DB && KEY && EMAIL);
 let token = '', timer = 0, sent = '';
@@ -285,7 +286,7 @@ $('f').onsubmit = async e => {
     button.disabled = true;
     try {
       if (mailSent !== text) {
-        const r = await fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Нове замовлення', 'Хто': who, 'Що': what }) });
+        const r = await fetch('https://formsubmit.co/ajax/' + (item === 'Ава' ? MAIL_AVA : MAIL), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Нове замовлення', 'Хто': who, 'Що': what }) });
         if (String((await r.json()).success) !== 'true') throw new Error();
         mailSent = text;
       }
