@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop edits and ave</title>
+<meta name="claude:search" content="Сторінка замовлення аватарок і коротких відеоедітів. Відвідувач обирає послугу, описує ідею та отримує номер картки для оплати.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#12102a;--panel:#1d1a3d;--fg:#f4f2ff;--mute:#aaa5cf;--a:#ff4fa3;--b:#38e1d0;--c:#ffd84a;--line:#35305f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 48px}
+h1,h2,.brand,.price{font-family:Unbounded,system-ui,sans-serif}
+h1{font-size:clamp(28px,8vw,44px);line-height:1.2;margin:36px 0 12px}
+h2{font-size:20px;margin:36px 0 14px}
+p{color:var(--mute);margin:0}
+.tl{display:grid;gap:6px;margin-top:24px}
+.tl div{height:20px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--b) 0 18%,transparent 18% 19%,var(--b) 19% 47%,transparent 47% 48%)}
+.tl div+div{background:repeating-linear-gradient(90deg,var(--a) 0 12%,transparent 12% 13%,var(--a) 13% 34%,transparent 34% 35%)}
+.card{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;color:var(--fg);font:inherit;cursor:pointer}
+.card small{display:block;color:var(--mute);overflow-wrap:anywhere}
+.price{color:var(--c);font-size:18px;white-space:nowrap}
+.card[aria-pressed=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+label{display:block;font-weight:600;margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:var(--a);color:#190616;font:800 16px Manrope,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;margin-top:10px}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;border:1px dashed var(--b);border-radius:12px;padding:14px;user-select:all}
+.tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:800 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.tab[aria-pressed=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">SHOP EDITS AND AVE</div>
+<button type="button" class="btn" id="gear" aria-expanded="false">⚙️ Налаштування</button>
+<div id="panel" hidden style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px">
+<div style="display:flex;gap:8px;margin-bottom:14px">
+<button type="button" class="tab" id="tab_main" aria-pressed="true">Загальні</button>
+<button type="button" class="tab" id="tab_orders" aria-pressed="false" hidden>Замовлення</button>
+</div>
+<div id="page_main">
+<label><input type="checkbox" id="snow" style="display:inline;width:auto;margin-right:8px">Сніг ❄️</label>
+<form id="login"><label>Адмін: введіть пароль<input id="pass" type="password" inputmode="numeric" autocomplete="off"></label><button class="btn">Увійти</button><p id="wrong" role="status"></p></form>
+<div id="admin" hidden><label>Що ти робиш?<select id="role" style="display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;background:var(--bg);color:var(--fg);font:inherit"><option value="ava">Ави</option><option value="edit">Едіти</option><option value="both">Ави та едіти</option></select></label><p id="where"></p><button type="button" class="btn" id="out_admin">Вийти</button></div>
+</div>
+<section id="orders" hidden>
+<p id="note" role="status"></p>
+<div id="list"></div>
+</section>
+</div>
+<canvas id="sky" aria-hidden="true" hidden style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5"></canvas>
+<h1>Едіти й ави, які помітно</h1>
+<p>Монтую короткі відео під біт і малюю аватарки під твій стиль. Ти надсилаєш ідею, я роблю.</p>
+<div class="tl" aria-hidden="true"><div></div><div></div></div>
+
+<h2>Що замовити</h2>
+<button type="button" class="card" data-o="Ава" aria-pressed="true"><span><b>Ава</b><small>Робить TikTok @sanya_sharm_official</small></span><span class="price">30 грн</span></button>
+<button type="button" class="card" data-o="Едіт до 30 с" aria-pressed="false"><span><b>Едіт до 30 с</b><small>Робить Telegram @fenchik_edits</small></span><span class="price">40 грн</span></button>
+
+<form id="f">
+<h2>Твоя ідея</h2>
+<label>Опиши, що саме хочеш
+<textarea id="idea" rows="4" required maxlength="800" placeholder="Стиль, кольори, музика, приклади"></textarea></label>
+<label>Нік або номер телефону
+<input id="contact" required maxlength="60" placeholder="@nickname або +380XXXXXXXXX"></label>
+<button class="btn">Замовити</button>
+</form>
+
+<div id="result" hidden>
+<h2 id="state"></h2>
+<p>Оплати на картку:</p>
+<div id="out"></div>
+<button type="button" class="btn" id="copy_card">Скопіювати номер картки</button>
+<a class="btn" id="pay_mono" target="_blank" rel="noopener" hidden>Оплатити через monobank</a>
+<a class="btn" id="pay_privat" target="_blank" rel="noopener" hidden>Оплатити через Приват24</a>
+<p id="after" style="margin-top:10px"></p>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Встав сюди свої дані з Firebase
+const DB = '';     // адреса бази, без / в кінці
+const KEY = '';    // Web API Key
+const EMAIL = '';  // пошта адміна
+// Встав сюди свої посилання на оплату з банків (кнопка з’явиться сама)
+const PAY = {
+  ava:  { mono: '', privat: '' },
+  edit: { mono: '', privat: '' }
+};
+// Встав сюди адресу Google Apps Script, яка надсилає замовлення в Telegram
+const TG = '';
+let tgSent = '';
+// Або встав свою пошту: замовлення приходитимуть листом (через formsubmit.co)
+const MAIL = 'markfalko55@gmail.com';
+let mailSent = '';
+const online = Boolean(DB && KEY && EMAIL);
+let token = '', timer = 0, sent = '';
+async function api(path, method = 'GET', body) {
+  const r = await fetch(`${DB}/${path}.json${token ? '?auth=' + token : ''}`, { method, body: body && JSON.stringify(body) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+const fail = () => { $('note').textContent = 'Немає зв’язку з базою. Вийди й увійди ще раз.'; };
+const remote = (o, method, body) => { if (online) api('orders/' + o.id, method, body).catch(fail); };
+async function load() {
+  try {
+    const data = await api('orders') || {};
+    orders = Object.entries(data).map(([id, o]) => ({ ...o, id })).sort((a, b) => b.at - a.at);
+    $('note').textContent = '';
+    render();
+  } catch (_) { fail(); }
+}
+$('gear').onclick = () => {
+  $('panel').hidden = !$('panel').hidden;
+  $('gear').setAttribute('aria-expanded', !$('panel').hidden);
+};
+const places = { ava: 'TikTok (замовлення на ави)', edit: 'Telegram (замовлення на едіти)', both: 'TikTok і Telegram' };
+const showRole = () => { $('where').textContent = 'Увімкни сповіщення тут: ' + places[$('role').value] + '. Замовлення прийде, коли клієнт надішле повідомлення.'; };
+let isAdmin = false;
+const setAdmin = on => { isAdmin = on; $('admin').hidden = !on; $('login').hidden = on; $('tab_orders').hidden = !on; if (!on) showTab(false); render(); };
+const showTab = list => {
+  $('page_main').hidden = list;
+  $('orders').hidden = !list;
+  $('tab_main').setAttribute('aria-pressed', !list);
+  $('tab_orders').setAttribute('aria-pressed', list);
+};
+$('tab_main').onclick = () => showTab(false);
+$('tab_orders').onclick = () => showTab(true);
+let orders = [];
+if (!online) try { orders = JSON.parse(localStorage.getItem('orders')) || []; } catch (_) {}
+const save = () => {
+  if (online) return;
+  try { localStorage.setItem('orders', JSON.stringify(orders)); }
+  catch (_) {}
+};
+function telegramLink(contact, message) {
+  const text = encodeURIComponent(message);
+  const nick = contact.match(/^@([A-Za-z0-9_]{4,32})$/);
+  if (nick) return `https://t.me/${nick[1]}?text=${text}`;
+  let phone = contact.replace(/[\s()-]/g, '');
+  if (/^0\d{9}$/.test(phone)) phone = '+38' + phone;
+  if (/^\+?380\d{9}$/.test(phone)) return `https://t.me/+${phone.replace('+', '')}?text=${text}`;
+  return `https://t.me/share/url?url=${text}`;
+}
+function render() {
+  const shown = isAdmin ? orders : [];
+  const empty = document.createElement('p');
+  empty.textContent = 'Замовлень ще немає.';
+  $('list').replaceChildren(...(shown.length ? shown.map(o => {
+    const card = document.createElement('div');
+    card.style.cssText = 'background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere';
+    const info = document.createElement('div');
+    info.style.whiteSpace = 'pre-line';
+    info.textContent = `${o.who}\n${o.what}\n${new Date(o.at).toLocaleString('uk')}\n${o.status}`;
+    card.append(info);
+    const button = (label, run) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = label;
+      b.onclick = run;
+      card.append(b);
+    };
+    const mark = (status, message) => () => { window.open(telegramLink(o.who, message), '_blank', 'noopener'); o.status = status; save(); remote(o, 'PATCH', { status }); render(); };
+    button('Ваше замовлення робиться', mark('Ваше замовлення робиться 🔥', `Привіт! Ваше замовлення робиться 🔥 (${o.what})`));
+    button('Ваше замовлення зроблено', () => {
+      const message = `Ваше замовлення зроблено ✅ (${o.what})`;
+      window.open(telegramLink(o.who, message), '_blank', 'noopener');
+      o.status = 'Ваше замовлення зроблено ✅';
+      save();
+      remote(o, 'PATCH', { status: o.status });
+      render();
+    });
+    button('Видалити', () => { orders = orders.filter(x => x.id ? x.id !== o.id : x !== o); save(); remote(o, 'DELETE'); render(); });
+    return card;
+  }) : [empty]));
+}
+render();
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  const password = $('pass').value;
+  $('pass').value = '';
+  let ok = !online && password === '2552';
+  if (online) try {
+    const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: EMAIL, password, returnSecureToken: true }) });
+    ok = r.ok;
+    if (ok) token = (await r.json()).idToken;
+  } catch (_) {}
+  $('wrong').textContent = ok ? '' : 'Не вдалося увійти. Перевір пароль.';
+  setAdmin(ok);
+  if (ok && online) { load(); clearInterval(timer); timer = setInterval(load, 15000); }
+};
+$('out_admin').onclick = () => {
+  clearInterval(timer);
+  token = '';
+  if (online) orders = [];
+  setAdmin(false);
+};
+if (online) $('pass').removeAttribute('inputmode');
+$('role').onchange = () => {
+  showRole();
+  try { localStorage.setItem('role', $('role').value); } catch (_) {}
+};
+try { $('role').value = localStorage.getItem('role') || 'both'; } catch (_) {}
+if (!$('role').value) $('role').value = 'both';
+showRole();
+const sky = $('sky'), g = sky.getContext('2d');
+const flakes = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5 }));
+let frame = 0;
+function fall() {
+  const w = sky.width = sky.clientWidth, h = sky.height = sky.clientHeight;
+  g.fillStyle = 'rgba(255,255,255,.8)';
+  for (const f of flakes) {
+    f.y = (f.y + f.r * 0.0006) % 1;
+    g.beginPath();
+    g.arc(f.x * w + Math.sin(f.y * 20 + f.r) * 8, f.y * h, f.r, 0, 7);
+    g.fill();
+  }
+  frame = requestAnimationFrame(fall);
+}
+function setSnow(on) {
+  cancelAnimationFrame(frame);
+  $('snow').checked = on;
+  sky.hidden = !on;
+  if (on) fall();
+}
+$('snow').onchange = () => {
+  setSnow($('snow').checked);
+  try { localStorage.setItem('snow', $('snow').checked); } catch (_) {}
+};
+try { setSnow(localStorage.getItem('snow') === 'true'); } catch (_) {}
+let item = 'Ава';
+document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+  item = b.dataset.o;
+  document.querySelectorAll('[data-o]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('result').hidden = true;
+});
+const checkContact = () => {
+  const v = $('contact').value.trim();
+  const ok = /^@[A-Za-z0-9_.]{2,32}$/.test(v) || /^(\+?38)?0\d{9}$/.test(v.replace(/[\s()-]/g, ''));
+  $('contact').setCustomValidity(ok ? '' : 'Напиши нік через @ або номер телефону, наприклад +380XXXXXXXXX');
+};
+$('contact').oninput = checkContact;
+$('f').querySelector('.btn').onclick = checkContact;
+$('f').oninput = () => { $('result').hidden = true; };
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const text = `Замовлення: ${item}\nОпис: ${$('idea').value.trim()}\nКонтакт: ${$('contact').value.trim()}`;
+  const who = $('contact').value.trim(), what = `${item}: ${$('idea').value.trim()}`;
+  if (!online && !orders.some(o => o.mine && o.who === who && o.what === what)) {
+    orders.unshift({ who, what, at: Date.now(), status: 'Нове', mine: true });
+    save();
+    render();
+  }
+  let ok = false;
+  if (online) {
+    const button = $('f').querySelector('.btn');
+    button.disabled = true;
+    try {
+      if (sent !== text) await api('orders', 'POST', { who, what, at: Date.now(), status: 'Нове' });
+      sent = text;
+      ok = true;
+    } catch (_) {}
+    button.disabled = false;
+  }
+  if (TG) {
+    const button = $('f').querySelector('.btn');
+    button.disabled = true;
+    try {
+      if (tgSent !== text) {
+        const r = await fetch(TG, { method: 'POST', body: JSON.stringify({ who, what }) });
+        if (await r.text() !== 'ok') throw new Error();
+        tgSent = text;
+      }
+      ok = true;
+    } catch (_) {}
+    button.disabled = false;
+  }
+  if (MAIL) {
+    const button = $('f').querySelector('.btn');
+    button.disabled = true;
+    try {
+      if (mailSent !== text) {
+        const r = await fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Нове замовлення', 'Хто': who, 'Що': what }) });
+        if (String((await r.json()).success) !== 'true') throw new Error();
+        mailSent = text;
+      }
+      ok = true;
+    } catch (_) {}
+    button.disabled = false;
+  }
+  const ava = item === 'Ава';
+  $('out').textContent = ava ? '5168 7521 1747 1022' : '4441 1144 3761 2458';
+  for (const bank of ['mono', 'privat']) {
+    const link = PAY[ava ? 'ava' : 'edit'][bank];
+    $('pay_' + bank).hidden = !link;
+    if (link) $('pay_' + bank).href = link;
+  }
+  $('copy_card').textContent = 'Скопіювати номер картки';
+  $('state').textContent = ok ? 'Замовлення прийнято ✅' : 'Оплата замовлення';
+  $('after').textContent = ok ? '' : 'Після оплати напиши виконавцю, що замовляєш, і надішли чек: ' + (ava ? 'TikTok @sanya_sharm_official' : 'Telegram @fenchik_edits') + '. Без цього замовлення не прийде.';
+  $('result').hidden = false;
+  $('result').scrollIntoView({ behavior: 'smooth' });
+};
+$('copy_card').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('out').textContent.replace(/ /g, ''));
+    $('copy_card').textContent = 'Скопійовано ✅ Відкрий свій банк';
+  } catch (_) {
+    getSelection().selectAllChildren($('out'));
+    $('copy_card').textContent = 'Номер виділено, скопіюй вручну';
+  }
+};
+</script>
+</body>
+</html>
